@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOREST FOOTBALL | 学生メンバー募集</title>
+<link rel="icon" href="images/icon.JPG">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest-deep: #0B2618;
+  --forest-main: #1A4D2E;
+  --forest-mid: #2D6B45;
+  --forest-light: #3E8C5A;
+  --forest-pale: #E8F5E9;
+  --cream: #FAF8F0;
+  --warm-white: #FEFDFB;
+  --gold: #C8A84E;
+  --gold-light: #E8D48B;
+  --charcoal: #1A1A1A;
+  --text-main: #2C2C2C;
+  --text-sub: #6B6B6B;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text-main);
+  background: var(--cream);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--forest-deep);
+  overflow: hidden;
+  padding: 0;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('images/1.JPG');
+  background-size: cover;
+  background-position: center 30%;
+  z-index: 0;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(11,38,24,0.55) 0%, rgba(11,38,24,0.35) 35%, rgba(11,38,24,0.88) 70%, rgba(11,38,24,0.98) 100%),
+    linear-gradient(to right, rgba(11,38,24,0.35) 0%, transparent 50%);
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  width: 100%;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--forest-deep);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  margin-bottom: 1.4rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+
+.hero-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 900;
+  font-size: 2.6rem;
+  color: white;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.55), 0 1px 4px rgba(0,0,0,0.4);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+}
+
+.hero-title-sub {
+  display: block;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.75);
+  margin-top: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-copy {
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.92);
+  margin-top: 1.4rem;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+
+.hero-copy span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.72);
+  margin-top: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-cta {
+  margin-top: 1.8rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s forwards;
+}
+
+.btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--forest-deep);
+  text-decoration: none;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.btn-gold:active {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: rgba(255,255,255,0.2);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.2s forwards;
+}
+
+.hero-scroll::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 28px;
+  background: rgba(255,255,255,0.15);
+  margin: 0.5rem auto 0;
+  animation: scrollLine 2s infinite;
+}
+
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MARQUEE ===== */
+.marquee-wrap {
+  overflow: hidden;
+  background: var(--forest-main);
+  padding: 0.65rem 0;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  animation: marqueeScroll 16s linear infinite;
+  white-space: nowrap;
+  width: max-content;
+}
+
+.marquee-track span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.2);
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== AUTO-SCROLL IMAGE ROWS ===== */
+.carousel-block {
+  padding: 1.5rem 0;
+  background: var(--forest-deep);
+  overflow: hidden;
+}
+
+.carousel-row {
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.carousel-row:first-child { margin-top: 0; }
+.carousel-row:last-child { margin-bottom: 0; }
+
+.carousel-track {
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.carousel-track.left {
+  animation: cLeft 30s linear infinite;
+}
+
+.carousel-track.right {
+  animation: cRight 30s linear infinite;
+}
+
+@keyframes cLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes cRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.c-img {
+  width: 280px;
+  height: 188px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.1);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.c-img.g1 { background: linear-gradient(135deg, #1c5233, #0e3020); }
+.c-img.g2 { background: linear-gradient(135deg, #2a6b44, #184830); }
+.c-img.g3 { background: linear-gradient(135deg, #153d26, #0b2618); }
+.c-img.g4 { background: linear-gradient(135deg, #1f5a38, #12402a); }
+.c-img.g5 { background: linear-gradient(135deg, #245e3b, #0d2e1c); }
+.c-img.g6 { background: linear-gradient(135deg, #2d7048, #1a4d2e); }
+
+/* ===== INTRO ===== */
+.intro {
+  padding: 3.5rem 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.label-en {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--forest-mid);
+  margin-bottom: 1rem;
+}
+
+.divider {
+  width: 24px;
+  height: 1px;
+  background: var(--forest-mid);
+  margin: 0 auto 1.2rem;
+  opacity: 0.4;
+}
+
+.intro-text {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 2.2;
+  color: var(--text-main);
+}
+
+.intro-text strong {
+  font-weight: 700;
+  color: var(--forest-main);
+}
+
+/* ===== VALUE PROPS ===== */
+.value-strip {
+  background: var(--forest-deep);
+  padding: 2.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.value-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(46,107,65,0.18) 0%, transparent 60%);
+}
+
+.value-strip-inner {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.value-item {
+  padding: 1.1rem 0 1.1rem 1.2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+}
+
+.value-item:last-child { border-bottom: none; }
+
+.value-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 1.1em;
+  background: var(--gold);
+  opacity: 0.55;
+}
+
+.value-text {
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.7);
+}
+
+.value-text strong {
+  color: rgba(255,255,255,0.95);
+  font-weight: 500;
+}
+
+
+/* ===== SECTION HEADERS ===== */
+.section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.section-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--forest-mid);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.section-title-jp {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--text-sub);
+  margin-top: 0.4rem;
+  letter-spacing: 0.04em;
+}
+
+/* ===== ACTIVITIES ===== */
+.activities {
+  padding: 3.5rem 0;
+}
+
+.activities .section-header {
+  max-width: 600px;
+  margin: 0 auto 0;
+  padding: 0 1.5rem;
+}
+
+.activities-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.activities-inner:last-child {
+  padding-bottom: 3.5rem;
+}
+
+.activities-break {
+  position: relative;
+  height: 32svh;
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.activities-break-bg {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center 40%;
+}
+
+.activities-break::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(11,38,24,0.3);
+}
+
+.activity-item {
+  padding: 1.5rem 0;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.activity-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.activity-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.activity-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: var(--forest-mid);
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.activity-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--forest-deep);
+  letter-spacing: 0.03em;
+}
+
+.activity-desc {
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 2;
+  color: var(--text-sub);
+}
+
+
+
+/* ===== TESTIMONIAL ===== */
+.testimonial {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.testimonial-slider-wrap {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.testimonial-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+  will-change: transform;
+}
+
+.testimonial-slide {
+  min-width: 100%;
+  padding: 4.5rem 1.5rem 5.5rem;
+  box-sizing: border-box;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.testimonial-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.78);
+  z-index: 0;
+}
+
+.testimonial-bar {
+  width: 2rem;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 1.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-quote {
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 2.2;
+  color: rgba(255,255,255,0.82);
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-author {
+  margin-top: 1.8rem;
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  position: absolute;
+  bottom: 1.8rem;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.testimonial-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.testimonial-dot.active {
+  background: var(--gold);
+  transform: scale(1.35);
+}
+
+/* ===== WHO ===== */
+.who {
+  padding: 3.5rem 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.who-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.who-check {
+  width: 5px;
+  height: 5px;
+  background: var(--forest-mid);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+}
+
+.who-text {
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+.who-note {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  font-weight: 300;
+  line-height: 2;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  position: relative;
+  padding: 4rem 1.5rem 5rem;
+  background: var(--forest-deep);
+  text-align: center;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(46,107,65,0.2) 0%, transparent 50%);
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: white;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.cta-subtitle {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  line-height: 2;
+  margin-bottom: 2rem;
+}
+
+.cta-dm-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 1.8rem 1.3rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.cta-dm-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.6;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.cta-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.cta-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.cta-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,168,78,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.75rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.cta-step-text {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+}
+
+.cta-step-text strong {
+  color: white;
+  font-weight: 500;
+}
+
+.cta-dm-bubble {
+  margin-top: 1.2rem;
+  text-align: center;
+}
+
+.dm-bubble {
+  display: inline-block;
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px 16px 16px 4px;
+  padding: 0.65rem 1.4rem;
+}
+
+.dm-bubble span {
+  font-size: 0.9rem;
+  color: white;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.cta-btn-wrap {
+  text-align: center;
+}
+
+.btn-gold-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: var(--forest-deep);
+  text-decoration: none;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.95rem 0;
+  width: 100%;
+  max-width: 320px;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.btn-gold-lg svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--forest-deep);
+}
+
+.btn-gold-lg:active {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.cta-note {
+  margin-top: 0.8rem;
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.18);
+  letter-spacing: 0.03em;
+}
+
+.cta-slots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(200,168,78,0.12);
+  border: 1px solid rgba(200,168,78,0.4);
+  color: var(--gold);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  padding: 0.4rem 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.cta-slots-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.cta-listen {
+  margin-top: 0.6rem;
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.03em;
+}
+
+/* ===== FAB ===== */
+.fab-btn {
+  position: fixed;
+  bottom: 1.8rem;
+  right: 1.5rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--gold);
+  color: var(--forest-deep);
+  text-decoration: none;
+  padding: 0.75rem 0.9rem 0.65rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.fab-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.fab-slots {
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--forest-deep);
+  opacity: 0.7;
+  line-height: 1;
+}
+
+.fab-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--forest-deep);
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--charcoal);
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.footer-copy {
+  font-size: 0.5rem;
+  color: rgba(255,255,255,0.1);
+}
+
+/* ===== SCROLL FADE ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: all 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== DESKTOP ===== */
+@media (min-width: 768px) {
+  .hero-title { font-size: clamp(2.8rem, 5.5vw, 4.2rem); }
+  .hero-title-sub { font-size: 0.9rem; }
+  .hero-copy { font-size: 1.2rem; }
+  .hero-copy span { font-size: 0.85rem; }
+  .hero-content { padding: 3rem 3rem 4rem; max-width: 860px; }
+  .btn-gold { font-size: 0.85rem; padding: 1rem 3rem; }
+
+  .c-img { width: 400px; height: 265px; }
+
+  .intro { padding: 5rem 2rem; }
+  .intro-text { font-size: 1rem; }
+
+  .value-strip { padding: 3.5rem 2rem; }
+  .value-strip-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2rem;
+    max-width: 750px;
+  }
+
+  .numbers { grid-template-columns: repeat(4, 1fr); }
+  .number-item { border-bottom: none !important; }
+  .number-item:nth-child(3) { border-right: 1px solid rgba(255,255,255,0.05); }
+  .number-val { font-size: 3rem; }
+
+  .activities { padding: 5rem 0; }
+  .activities .section-header, .activities-inner { max-width: 700px; padding: 0 2rem; }
+  .activities-inner:last-child { padding-bottom: 5rem; }
+  .activities-break { height: 38svh; margin: 2.5rem 0; }
+  .section-title { font-size: 2.6rem; }
+
+  .who { padding: 5rem 2rem; }
+
+  .cta-section { padding: 6rem 2rem; }
+  .cta-title { font-size: 5rem; }
+  .cta-inner { max-width: 450px; }
+
+  .btn-gold-lg {
+    max-width: 350px;
+    font-size: 0.85rem;
+    padding: 1.1rem 0;
+  }
+  .btn-gold-lg:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200,168,78,0.3);
+  }
+
+  .image-break { height: 55svh; }
+  .caption-en { font-size: 3.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- FAB -->
+<a href="#apply" class="fab-btn" id="fabBtn">
+  <span class="fab-slots">残り2名</span>
+  今すぐ応募
+  <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <div class="hero-badge">NOW RECRUITING — 全国大学生募集中</div>
+    <h1 class="hero-title">フットサルを、<br>ただの遊びで<br>終わらせない。</h1>
+    <div class="hero-title-sub">FOREST FOOTBALL — 学生団体</div>
+    <p class="hero-copy">
+      好きなことで、本気になれる。<br>
+      圧倒的なガクチカが、ここにある。
+      <span>学生の手で日本最大級のフットサル大会を創る</span>
+    </p>
+    <div class="hero-cta">
+      <a href="#apply" class="btn-gold">面談に申し込む</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>FOREST CUP</span><span>&#9679;</span>
+    <span>全国大会</span><span>&#9679;</span>
+    <span>大学生・U23限定ソサイチ大会</span><span>&#9679;</span>
+    <span>学生運営</span><span>&#9679;</span>
+    <span>大学生・U23限定フットサル大会</span><span>&#9679;</span>
+    <span>日本最大級</span><span>&#9679;</span>
+    <span>FOREST CUP</span><span>&#9679;</span>
+    <span>全国大会</span><span>&#9679;</span>
+    <span>大学生・U23限定ソサイチ大会</span><span>&#9679;</span>
+    <span>学生運営</span><span>&#9679;</span>
+    <span>大学生・U23限定フットサル大会</span><span>&#9679;</span>
+    <span>日本最大級</span><span>&#9679;</span>
+  </div>
+</div>
+
+<!-- AUTO-SCROLL PHOTO ROWS -->
+<div class="carousel-block">
+  <div class="carousel-row">
+    <div class="carousel-track left">
+      <img class="c-img" src="images/1.JPG" alt="大会風景１" loading="lazy">
+      <img class="c-img" src="images/10.jpg" alt="運営チーム" loading="lazy">
+      <img class="c-img" src="images/4.jpg" alt="FOREST CUP" loading="lazy">
+      <img class="c-img" src="images/7.jpg" alt="大会風景4" loading="lazy">
+      <img class="c-img" src="images/2.JPG" alt="大会風景2" loading="lazy">
+      <img class="c-img" src="images/8.jpg" alt="大会風景3" loading="lazy">
+      <img class="c-img" src="images/1.JPG" alt="大会風景１" loading="lazy">
+      <img class="c-img" src="images/10.jpg" alt="運営チーム" loading="lazy">
+      <img class="c-img" src="images/4.jpg" alt="FOREST CUP" loading="lazy">
+      <img class="c-img" src="images/7.jpg" alt="大会風景4" loading="lazy">
+      <img class="c-img" src="images/2.JPG" alt="大会風景2" loading="lazy">
+      <img class="c-img" src="images/8.jpg" alt="大会風景3" loading="lazy">
+    </div>
+  </div>
+  <div class="carousel-row">
+    <div class="carousel-track right">
+      <img class="c-img" src="images/5.jpg" alt="スニーカー" loading="lazy">
+      <img class="c-img" src="images/6.jpg" alt="BOSS" loading="lazy">
+      <img class="c-img" src="images/3.JPG" alt="サイコロ" loading="lazy">
+      <img class="c-img" src="images/11.jpg" alt="1v1" loading="lazy">
+      <img class="c-img" src="images/9.jpg" alt="写真撮影" loading="lazy">
+      <img class="c-img" src="images/12.jpg" alt="大会風景5" loading="lazy">
+      <img class="c-img" src="images/5.jpg" alt="スニーカー" loading="lazy">
+      <img class="c-img" src="images/6.jpg" alt="BOSS" loading="lazy">
+      <img class="c-img" src="images/3.JPG" alt="サイコロ" loading="lazy">
+      <img class="c-img" src="images/11.jpg" alt="1v1" loading="lazy">
+      <img class="c-img" src="images/9.jpg" alt="写真撮影" loading="lazy">
+      <img class="c-img" src="images/12.jpg" alt="大会風景5" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro fade-in">
+  <div class="label-en">About Us</div>
+  <div class="divider"></div>
+  <p class="intro-text">
+    <strong>FOREST FOOTBALL</strong>は、<br>
+    フットサルが好きな学生や<br>
+    フットサル大会の開催をしたい<br>
+    学生たちが所属する団体。<br><br>
+    <strong>約30名</strong>の学生が全国から参加し、<br>
+    日本最大級のフットサル<br>
+    <strong>「FOREST CUP」</strong>をはじめとする<br>
+    全国大会の企画・運営を<br>
+    学生の手で行っています。
+  </p>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="value-strip fade-in">
+  <div class="value-strip-inner">
+    <div class="value-item">
+      <div class="value-text"><strong>圧倒的なガクチカ</strong>になる。学生時代に本気で取り組んだ経験が、あなたの武器に。</div>
+    </div>
+    <div class="value-item">
+      <div class="value-text">好きな<strong>サッカー・フットサルを仕事に</strong>できる。趣味と本気が一つになる環境。</div>
+    </div>
+    <div class="value-item">
+      <div class="value-text"><strong>スポーツビジネスを実践</strong>で学べる。データ分析からサービス設計まで業界経験を積もう。</div>
+    </div>
+    <div class="value-item">
+      <div class="value-text"><strong>全国の仲間</strong>と出会える。高い成長意欲を共有できるメンバーが日本各地に。</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ACTIVITIES -->
+<section class="activities">
+  <div class="section-header fade-in">
+    <div class="section-num">02</div>
+    <h2 class="section-title">What We Do</h2>
+    <p class="section-title-jp">活動内容</p>
+  </div>
+
+  <div class="activities-inner">
+    <div class="activity-item">
+      <div class="activity-top">
+        <div class="activity-num">01</div>
+        <h3 class="activity-title">全国大会 企画・運営</h3>
+      </div>
+      <p class="activity-desc">全国のフットサルを愛する選手に向けた都道府県予選・地方大会を主催。<br>1年に1度の日本最大級の祭典「FOREST CUP -全国大会-」を学生の手で企画・運営します。</p>
+    </div>
+
+    <div class="activity-item">
+      <div class="activity-top">
+        <div class="activity-num">02</div>
+        <h3 class="activity-title">広報・集客</h3>
+      </div>
+      <p class="activity-desc">マーケティングを学びながらSNS運用・記事制作・リリース発信を実行。クリエイティブとロジカル、両方の力で情報を届けます。</p>
+    </div>
+  </div>
+
+  <div class="activities-inner">
+    <div class="activity-item">
+      <div class="activity-top">
+        <div class="activity-num">03</div>
+        <h3 class="activity-title">他団体・企業コラボ</h3>
+      </div>
+      <p class="activity-desc">企業・自治体・施設との中長期コラボ。インフルエンサーやプロ選手との企画にもチャレンジできる環境。</p>
+    </div>
+
+    <div class="activity-item">
+      <div class="activity-top">
+        <div class="activity-num">04</div>
+        <h3 class="activity-title">クリエイティブ制作</h3>
+      </div>
+      <p class="activity-desc">バナー・フリーペーパー・映像編集・会場装飾など制作物全般。初心者でも自ら学び成長するメンバーが多数。</p>
+    </div>
+
+    <div class="activity-item">
+      <div class="activity-top">
+        <div class="activity-num">05</div>
+        <h3 class="activity-title">フットサルを楽しむ</h3>
+      </div>
+      <p class="activity-desc">フットサルの魅力を自分たちが理解するために、実際にプレーすることも大切な活動のひとつ。</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial fade-in">
+  <div class="testimonial-slider-wrap">
+    <div class="testimonial-track">
+
+      <div class="testimonial-slide" style="background-image: url('images/20.jpg');">
+        <div class="testimonial-bar"></div>
+        <div class="testimonial-quote">
+          何をやったか」より「何ができるか」を胸を張って言えるようになった。自分自身の手で実績を積み上げる感覚は、最高のガクチカになった！
+        </div>
+        <div class="testimonial-author">FOREST FOOTBALL — Member's Voice</div>
+      </div>
+
+      <div class="testimonial-slide" style="background-image: url('images/21.jpg');">
+        <div class="testimonial-bar"></div>
+        <div class="testimonial-quote">
+          就活でめちゃくちゃ役立ちました。イベント運営もSNS運用も、全部自分でやってきたことが自信になって、面接で自分の言葉で話せた。
+        </div>
+        <div class="testimonial-author">FOREST FOOTBALL — Member's Voice</div>
+      </div>
+
+      <div class="testimonial-slide" style="background-image: url('images/22.JPG');">
+        <div class="testimonial-bar"></div>
+        <div class="testimonial-quote">
+          フットサルが好きなだけじゃなくて、それをどう届けるか考える視点が身についた。スポーツと仕事がつながる感覚、ここでしか味わえないと思う。
+        </div>
+        <div class="testimonial-author">FOREST FOOTBALL — Member's Voice</div>
+      </div>
+
+    </div>
+    <div class="testimonial-dots">
+      <div class="testimonial-dot active"></div>
+      <div class="testimonial-dot"></div>
+      <div class="testimonial-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who">
+  <div class="section-header fade-in">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Who We Want</h2>
+    <p class="section-title-jp">こんな人に応募してほしい</p>
+  </div>
+
+  <div class="fade-in">
+    <div class="who-item">
+      <div class="who-check"></div>
+      <div class="who-text">圧倒的な成長をしたい人</div>
+    </div>
+    <div class="who-item">
+      <div class="who-check"></div>
+      <div class="who-text">スポーツビジネスを学びたい人</div>
+    </div>
+    <div class="who-item">
+      <div class="who-check"></div>
+      <div class="who-text">FORESTの活動に熱狂できると確信している人</div>
+    </div>
+    <div class="who-item">
+      <div class="who-check"></div>
+      <div class="who-text">人を笑顔にさせたり喜んでもらいたい人</div>
+    </div>
+  </div>
+
+  <p class="who-note fade-in">
+    この4つが最低条件。<br>
+    逆にこの4つがあれば、<br>
+    あなたはきっとFORESTで<br>大きな財産を得られるはずです。
+  </p>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="apply">
+  <div class="cta-inner fade-in">
+    <div class="cta-title">Join Us.</div>
+    <div class="cta-slots">
+      <span class="cta-slots-dot"></span>
+      現在の募集枠 — 残り <strong>2名</strong>
+    </div>
+    <p class="cta-subtitle">
+      あなたの勇気ある第一歩を<br>
+      FOREST FOOTBALLは<br>心から楽しみにしています。
+    </p>
+
+    <div class="cta-dm-box">
+      <div class="cta-dm-label">応募方法</div>
+      <div class="cta-steps">
+        <div class="cta-step">
+          <div class="cta-step-num">1</div>
+          <div class="cta-step-text">下のボタンから<br><strong>@futsal_kanto_forest</strong> を開く</div>
+        </div>
+        <div class="cta-step">
+          <div class="cta-step-num">2</div>
+          <div class="cta-step-text">DMで以下を送るだけ！</div>
+        </div>
+      </div>
+      <div class="cta-dm-bubble">
+        <div class="dm-bubble">
+          <span>「面談希望」</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-btn-wrap">
+      <a href="https://www.instagram.com/futsal_kanto_forest?igsh=aXFmMXRndDR3Zm1j&utm_source=qr" target="_blank" class="btn-gold-lg">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        InstagramでDMを送る
+      </a>
+    </div>
+    <p class="cta-note">DMに「面談希望」と送るだけでOK</p>
+    <p class="cta-listen">まずは話を聞くだけでも大丈夫です。</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FOREST FOOTBALL</div>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/futsal_kanto_forest?igsh=aXFmMXRndDR3Zm1j&utm_source=qr" target="_blank">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <a href="#apply">Apply</a>
+  </div>
+  <div class="footer-copy">&copy; FOREST FOOTBALL Inc. All Rights Reserved.</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+document.querySelectorAll('.fade-in, .activity-item').forEach(el => obs.observe(el));
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.carousel-track, .marquee-track').forEach(t => {
+    t.style.animationPlayState = 'paused';
+  });
+}
+
+// Testimonial slider
+(function() {
+  const track = document.querySelector('.testimonial-track');
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const dots = document.querySelectorAll('.testimonial-dot');
+  if (!track || slides.length === 0) return;
+
+  let current = 0;
+  let startX = 0;
+  let startY = 0;
+  let isHorizontal = null;
+  let dragging = false;
+  let timer;
+
+  function goTo(idx) {
+    current = (idx + slides.length) % slides.length;
+    track.style.transition = 'transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94)';
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(function() { goTo(current + 1); }, 5000);
+  }
+
+  track.addEventListener('touchstart', function(e) {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    dragging = true;
+    isHorizontal = null;
+    track.style.transition = 'none';
+  }, { passive: true });
+
+  track.addEventListener('touchmove', function(e) {
+    if (!dragging) return;
+    var dx = e.touches[0].clientX - startX;
+    var dy = e.touches[0].clientY - startY;
+
+    if (isHorizontal === null && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+      isHorizontal = Math.abs(dx) > Math.abs(dy);
+    }
+
+    if (isHorizontal) {
+      e.preventDefault();
+      var pct = -current * 100 + (dx / track.offsetWidth * 100);
+      track.style.transform = 'translateX(' + pct + '%)';
+    }
+  }, { passive: false });
+
+  track.addEventListener('touchend', function(e) {
+    if (!dragging) return;
+    dragging = false;
+    var dx = e.changedTouches[0].clientX - startX;
+
+    if (isHorizontal && Math.abs(dx) > 30) {
+      goTo(dx < 0 ? current + 1 : current - 1);
+    } else {
+      goTo(current);
+    }
+    isHorizontal = null;
+    resetTimer();
+  }, { passive: true });
+
+  dots.forEach(function(dot, i) {
+    dot.addEventListener('click', function() { goTo(i); resetTimer(); });
+  });
+
+  goTo(0);
+  resetTimer();
+})();
+
+// FAB visibility
+(function() {
+  var fab = document.getElementById('fabBtn');
+  if (!fab) return;
+
+  var heroVisible = true;
+  var ctaVisible = false;
+
+  function update() {
+    if (heroVisible || ctaVisible) {
+      fab.classList.remove('visible');
+    } else {
+      fab.classList.add('visible');
+    }
+  }
+
+  var heroObs = new IntersectionObserver(function(entries) {
+    heroVisible = entries[0].isIntersecting;
+    update();
+  }, { threshold: 0.05 });
+
+  var ctaObs = new IntersectionObserver(function(entries) {
+    ctaVisible = entries[0].isIntersecting;
+    update();
+  }, { threshold: 0.1 });
+
+  var hero = document.querySelector('.hero');
+  var cta = document.querySelector('.cta-section');
+  if (hero) heroObs.observe(hero);
+  if (cta) ctaObs.observe(cta);
+})();
+</script>
+
+</body>
+</html>
